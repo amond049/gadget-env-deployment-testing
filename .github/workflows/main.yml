@@ -19,7 +19,7 @@ jobs:
 
       - name: Deploy to Gadget 
         run: |
-          echo ${{ secrets.GGT_TOKEN }}
+          echo "This is a test"
           ggt deploy --app=github-actions-testing-app --env=${{ github.ref_name }} --force --allow-unknown-directory
         env:
           GGT_TOKEN: ${{ secrets.GGT_TOKEN }}
