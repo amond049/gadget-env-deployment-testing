@@ -21,4 +21,4 @@ jobs:
         run: |
           ggt deploy --app=github-actions-testing-app --env=${{ github.ref_name }} --force --allow-unknown-directory
         env:
-          GGT_TOKEN: gsk-q2RCT6zB2jGMifyTH8QLFXzLprnfBUwj
+          GGT_API_TOKEN: gsk-q2RCT6zB2jGMifyTH8QLFXzLprnfBUwj
