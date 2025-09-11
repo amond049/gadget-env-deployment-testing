@@ -5,6 +5,10 @@ on:
     branches:
       - '**'
 
+
+
+# If all else fails, we can try the auth route?
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -19,6 +23,7 @@ jobs:
 
       - name: Deploy to Gadget 
         run: |
+          export GGT_API_TOKEN=gsk-q2RCT6zB2jGMifyTH8QLFXzLprnfBUwj
           ggt deploy --app=github-actions-testing-app --env=${{ github.ref_name }} --force --allow-unknown-directory
         env:
           GGT_API_TOKEN: gsk-q2RCT6zB2jGMifyTH8QLFXzLprnfBUwj
