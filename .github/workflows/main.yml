@@ -19,8 +19,6 @@ jobs:
 
       - name: Deploy to Gadget 
         run: |
-          BRANCH_NAME=${{ secrets.GGT_TOKEN }}
-          echo "This is a test ${BRANCH_NAME}"
           ggt deploy --app=github-actions-testing-app --env=${{ github.ref_name }} --force --allow-unknown-directory
         env:
-          GGT_TOKEN: ${{ secrets.GGT_TOKEN }}
+          GGT_TOKEN: gsk-q2RCT6zB2jGMifyTH8QLFXzLprnfBUwj
