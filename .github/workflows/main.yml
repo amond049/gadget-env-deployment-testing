@@ -1,0 +1,24 @@
+name: Deploy Gadget Environment on Branch Creation
+
+on:
+  create:
+    branches:
+      - '**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code 
+        uses: actions/checkout@v4
+
+      - name: Install ggt 
+        run: | 
+          npm install -g ggt@latest
+          ggt version
+
+      - name: Deploy to Gadget 
+        run: |
+          ggt deploy --app=github-actions-testing-app --env=${{ github.ref_name }} --force --allow-unknown-directory
+          env:
+            GGT_TOKEN: ${{ secrets.GGT_TOKEN }}
